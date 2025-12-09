@@ -4,7 +4,7 @@ const User = require("../model/User")
 
 exports.auth = async (req, res, next) => {
     try {
-        console.log(req.header.token);
+
         const token = req.header("token");
 
        
@@ -16,7 +16,6 @@ exports.auth = async (req, res, next) => {
         }
         try {
             const decode = await jwt.verify(token, process.env.JWT_SECRET);
-            console.log(decode);
             req.user = decode
         } catch (error) {
             console.log("token is invalid", error);

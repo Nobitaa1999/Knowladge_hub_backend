@@ -38,10 +38,36 @@ exports.createArticle = async (req, res) => {
 };
 
 
-exports.getArticles = async (req, res) => {
+// exports.getArticles = async (req, res) => {
+//     try {
+//       const articles = await Article.find()
+//         .populate("createdBy", "firstName lastName email");
+  
+//       return res.status(200).json({
+//         success: true,
+//         data: articles,
+//       });
+  
+//     } catch (error) {
+//       console.error(error);
+  
+//       return res.status(500).json({
+//         success: false,
+//         message: "Failed to fetch articles",
+//       });
+//     }
+//   };
+
+  exports.getArticles = async (req, res) => {
     try {
-      const articles = await Article.find()
-        .populate("createdBy", "firstName lastName email");
+      const { search } = req.query;
+  
+      const filter = search
+        ? { title: { $regex: search, $options: "i" } } 
+        : {};
+  
+      const articles = await Article.find(filter)
+        .populate("createdBy", "firstName lastName email role"); 
   
       return res.status(200).json({
         success: true,
@@ -58,12 +84,13 @@ exports.getArticles = async (req, res) => {
     }
   };
   
+  
   exports.getArticleById = async (req, res) => {
     try {
       const articleId = req.params.id;
   
       const article = await Article.findById(articleId)
-        .populate("createdBy", "firstName lastName email");
+        .populate("createdBy", "firstName lastName email role");
   
       if (!article) {
         return res.status(404).json({
@@ -91,11 +118,12 @@ exports.getArticles = async (req, res) => {
 
   exports.updateArticle = async (req, res) => {
     try {
-        console.log(req.params.id);
+      console.log("0");
+        console.log(req.params);
       const articleId = req.params.id;
       const userId = req.user.id;
       const userRole = req.user.role;
-      console.log("0");
+      
       const article = await Article.findById(articleId);
 
       if (!article) {
