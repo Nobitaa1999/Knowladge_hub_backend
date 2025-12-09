@@ -1,0 +1,17 @@
+# Global node_modules ignore
+**/node_modules/
+
+# Ignore environment/config files
+**/.env
+**/.DS_Store
+
+# Ignore build/dist folders
+**/dist/
+**/build/
+
+# Ignore migration seeders
+migration/seeders/
+
+# Logs
+**/logs/
+**/data/
